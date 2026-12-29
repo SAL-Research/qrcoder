@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code generator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath fill='%23176b4d' fill-rule='evenodd' d='M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>QR code generator</h1>
+    <p>Codes are made in your browser. Nothing you type is sent anywhere.</p>
+  </header>
+
+  <div class="layout">
+    <form id="form" novalidate autocomplete="off">
+      <fieldset class="types">
+        <legend class="sr">What the code contains</legend>
+        <label><input type="radio" name="type" value="url" checked><span>Link</span></label>
+        <label><input type="radio" name="type" value="wifi"><span>WiFi</span></label>
+        <label><input type="radio" name="type" value="contact"><span>Contact</span></label>
+        <label><input type="radio" name="type" value="event"><span>Event</span></label>
+      </fieldset>
+
+      <section data-type="url">
+        <label class="field">Link
+          <input name="url" type="url" inputmode="url" placeholder="example.com/menu" autocapitalize="off" spellcheck="false">
+        </label>
+      </section>
+
+      <section data-type="wifi" hidden>
+        <label class="field">Network name
+          <input name="ssid" autocapitalize="off" spellcheck="false">
+        </label>
+        <label class="field">Security
+          <select name="security">
+            <option value="WPA">WPA / WPA2 / WPA3</option>
+            <option value="WEP">WEP (old routers)</option>
+            <option value="nopass">None (open network)</option>
+          </select>
+        </label>
+        <label class="field" id="password-field">Password
+          <input name="password" type="text" autocapitalize="off" spellcheck="false">
+        </label>
+        <label class="check"><input name="hidden" type="checkbox"> Hidden network</label>
+      </section>
+
+      <section data-type="contact" hidden>
+        <div class="row">
+          <label class="field">First name <input name="firstName"></label>
+          <label class="field">Last name <input name="lastName"></label>
+        </div>
+        <div class="row">
+          <label class="field">Company <input name="org"></label>
+          <label class="field">Job title <input name="title"></label>
+        </div>
+        <div class="row">
+          <label class="field">Mobile <input name="mobile" type="tel" placeholder="+49 151 23456789"></label>
+          <label class="field">Work phone <input name="workPhone" type="tel"></label>
+        </div>
+        <label class="field">Email <input name="email" type="email" autocapitalize="off" spellcheck="false"></label>
+        <label class="field">Website <input name="website" type="url" autocapitalize="off" spellcheck="false"></label>
+        <details>
+          <summary>Address and note</summary>
+          <label class="field">Street <input name="street"></label>
+          <div class="row">
+            <label class="field">City <input name="city"></label>
+            <label class="field">Postcode <input name="postcode"></label>
+          </div>
+          <div class="row">
+            <label class="field">State or region <input name="region"></label>
+            <label class="field">Country <input name="country"></label>
+          </div>
+          <label class="field">Note <textarea name="note" rows="2"></textarea></label>
+        </details>
+      </section>
+
+      <section data-type="event" hidden>
+        <label class="field">Event name <input name="summary"></label>
+        <label class="check"><input name="allDay" type="checkbox"> All day</label>
+        <div class="row">
+          <label class="field">Starts <input name="startDate" type="date"></label>
+          <label class="field time">Start time <input name="startTime" type="time"></label>
+        </div>
+        <div class="row">
+          <label class="field">Ends <input name="endDate" type="date"></label>
+          <label class="field time">End time <input name="endTime" type="time"></label>
+        </div>
+        <p class="hint time" id="timezone"></p>
+        <label class="field">Location <input name="location"></label>
+        <label class="field">Description <textarea name="description" rows="3"></textarea></label>
+      </section>
+    </form>
+
+    <aside aria-label="Your QR code">
+      <div id="code" class="code" data-empty></div>
+      <p id="status" role="status"></p>
+      <div class="actions">
+        <button type="button" id="png" class="primary">Download PNG</button>
+        <button type="button" id="svg">Download SVG</button>
+        <button type="button" id="copy">Copy image</button>
+      </div>
+      <label class="field">Damage tolerance
+        <select id="level">
+          <option value="L">Low: simplest pattern</option>
+          <option value="M" selected>Medium: good for most uses</option>
+          <option value="Q">High: for print and stickers</option>
+          <option value="H">Highest: for wear and dirt</option>
+        </select>
+      </label>
+      <details id="raw" hidden>
+        <summary>Show encoded text</summary>
+        <pre id="text"></pre>
+      </details>
+    </aside>
+  </div>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script src="payloads.js"></script>
+<script src="qr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f5f2, #141816);
+  --panel: light-dark(#fff, #1d2320);
+  --ink: light-dark(#18211d, #e6ebe8);
+  --muted: light-dark(#56625c, #9daaa3);
+  --line: light-dark(#8a968f, #66736c);
+  --soft: light-dark(#dde3df, #303934);
+  --accent: light-dark(#176b4d, #6fcfa6);
+  --on-accent: light-dark(#fff, #10231b);
+  --error: light-dark(#b3261e, #ff9d94);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main { max-width: 940px; margin: 0 auto; padding: 48px 20px; }
+header { margin-bottom: 28px; }
+h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; letter-spacing: -.02em; }
+header p { margin: 6px 0 0; color: var(--muted); }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; align-items: start; }
+aside { position: sticky; top: 24px; display: grid; gap: 14px; }
+
+.types {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 24px; padding: 4px; border: 0; border-radius: 10px; background: var(--soft);
+}
+.types label { position: relative; cursor: pointer; }
+.types input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.types span { display: block; padding: 8px 4px; border-radius: 7px; text-align: center; font-weight: 500; }
+.types input:checked + span { background: var(--panel); color: var(--accent); }
+.types input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+section, details[open] { display: grid; gap: 16px; }
+details[open] > :not(summary) { margin-top: 12px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: block; font-size: .875rem; font-weight: 500; min-width: 0; }
+.field :is(input, select, textarea) {
+  display: block; width: 100%; min-height: 44px; margin-top: 5px; padding: 9px 12px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink); font: inherit; font-size: 1rem; font-weight: 400;
+}
+textarea { resize: vertical; }
+::placeholder { color: var(--muted); opacity: 1; }
+[aria-invalid] { border-color: var(--error) !important; }
+.check { display: flex; align-items: center; gap: 9px; width: fit-content; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+.hint { margin: 0; color: var(--muted); font-size: .875rem; }
+summary { cursor: pointer; color: var(--accent); font-size: .9375rem; font-weight: 500; }
+
+/* Always white: scanners need dark modules on a light background. */
+.code { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #fff; }
+.code svg { display: block; width: 100%; height: 100%; }
+.code[data-empty] { background: none; border: 2px dashed var(--line); }
+#status { margin: 0; min-height: 1.5em; text-align: center; color: var(--muted); }
+#status.error { color: var(--error); }
+
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+button {
+  min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--panel); color: var(--ink); font: inherit; font-weight: 500; cursor: pointer;
+}
+button.primary { grid-column: 1 / -1; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button:hover:not(:disabled) { filter: brightness(.94); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+:is(input, select, textarea, button, summary):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+pre {
+  margin: 0; padding: 12px; border-radius: 8px; background: var(--soft);
+  font: .8125rem/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  main { padding: 28px 16px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  aside { position: static; width: 100%; max-width: 360px; margin: 0 auto; }
+}

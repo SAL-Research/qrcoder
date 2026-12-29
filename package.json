@@ -1,0 +1,14 @@
+{
+  "name": "qrcoder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline QR code generator for links, WiFi, contacts and calendar events",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsqr": "^1.4.0",
+    "qrcode-generator": "^2.0.4"
+  }
+}
